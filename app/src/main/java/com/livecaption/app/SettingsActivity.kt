@@ -284,10 +284,14 @@ class SettingsActivity : AppCompatActivity() {
 
         binding.tvProviderHelper.text = selectedProvider.helperNote
         binding.tilApiKey.hint = "${getString(R.string.label_api_key)} (${selectedProvider.shortBadge})"
-        binding.etApiKey.hint = selectedProvider.apiKeyHint
-        binding.etModel.hint = selectedProvider.defaultModel
-        binding.etSttModel.hint = selectedProvider.defaultSttModel
-        binding.etBaseUrl.hint = selectedProvider.defaultBaseUrl
+        binding.tilApiKey.placeholderText = selectedProvider.apiKeyHint
+        binding.tilModel.placeholderText = selectedProvider.defaultModel
+        binding.tilSttModel.placeholderText = selectedProvider.defaultSttModel
+        binding.tilBaseUrl.placeholderText = selectedProvider.defaultBaseUrl
+        binding.etApiKey.hint = null
+        binding.etModel.hint = null
+        binding.etSttModel.hint = null
+        binding.etBaseUrl.hint = null
 
         binding.tilSttModel.visibility = if (selectedProvider.usesSttModel) View.VISIBLE else View.GONE
         binding.tilBaseUrl.visibility = if (selectedProvider.usesCustomBaseUrl) View.VISIBLE else View.GONE
