@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="364dp"
+    android:height="205dp"
+    android:viewportWidth="364"
+    android:viewportHeight="205">
+
+    <!-- Twilight sky -->
+    <path
+        android:fillColor="#AC6250"
+        android:pathData="M0,0h364v205h-364z" />
+
+    <!-- Setting sun centered at (293.25, 63.55), r=34.85 -->
+    <path
+        android:fillColor="#FFE0A0"
+        android:pathData="M293.25,28.7 A34.85,34.85 0 1,0 293.25,98.4 A34.85,34.85 0 1,0 293.25,28.7 Z" />
+
+    <!-- Far mountain ridge -->
+    <path
+        android:fillColor="#864B44"
+        android:pathData="M0,122.8 L45.5,85.25 L60.67,95.4 L82.91,74.08 L114.26,104.53 L147.62,73.07 L200.2,108.59 L222.44,90.32 L259.86,118.74 L297.27,98.44 L330.63,119.75 L364,105.54 L364,205 L0,205 Z" />
+
+    <!-- Near mountain ridge -->
+    <path
+        android:fillColor="#5A3A39"
+        android:pathData="M0,137 L54.6,106.56 L84.93,130.92 L121.33,115.69 L152.68,129.9 L185.03,103.51 L243.68,133.96 L289.18,123.81 L316.48,134.98 L364,114.68 L364,205 L0,205 Z" />
+
+    <!-- City silhouettes: tall (#473136) -->
+    <path
+        android:fillColor="#473136"
+        android:pathData="M7.1,125.8h7.1v50.7h-7.1z M45.5,125.8h13.1v50.7h-13.1z M83.9,125.8h10.1v50.7h-10.1z M122.3,125.8h7.1v50.7h-7.1z M160.8,125.8h13.1v50.7h-13.1z M199.2,125.8h10.1v50.7h-10.1z M237.6,125.8h7.1v50.7h-7.1z M276.0,125.8h13.1v50.7h-13.1z M314.5,125.8h10.1v50.7h-10.1z M352.9,125.8h7.1v50.7h-7.1z" />
+
+    <!-- City silhouettes: shorter (#3B2B30) -->
+    <path
+        android:fillColor="#3B2B30"
+        android:pathData="M18.2,137h10.1v39.6h-10.1z M26.3,137h10.1v39.6h-10.1z M64.7,137h7.1v39.6h-7.1z M103.1,137h13.1v39.6h-13.1z M141.6,137h10.1v39.6h-10.1z M180.0,137h7.1v39.6h-7.1z M218.4,137h13.1v39.6h-13.1z M256.8,137h10.1v39.6h-10.1z M295.2,137h7.1v39.6h-7.1z M333.7,137h13.1v39.6h-13.1z" />
+
+    <!-- Lit windows (#E7AE74) -->
+    <path
+        android:fillColor="#E7AE74"
+        android:pathData="M11.1,136h2v2h-2z M31.3,146.1h2v2h-2z M48.5,141.1h2v2h-2z M68.8,151.2h2v2h-2z M85.9,146.1h2v2h-2z M106.2,136h2v2h-2z M123.4,151.2h2v2h-2z M143.6,141.1h2v2h-2z M160.8,136h2v2h-2z M181,146.1h2v2h-2z M198.2,141.1h2v2h-2z M218.4,151.2h2v2h-2z M235.6,146.1h2v2h-2z M255.8,136h2v2h-2z M273,151.2h2v2h-2z M293.2,141.1h2v2h-2z M310.4,136h2v2h-2z M347.8,141.1h2v2h-2z" />
+
+    <!-- Viaduct & supports -->
+    <path
+        android:fillColor="#22191C"
+        android:pathData="M0,166.44 L364,145.12 L364,155.27 L0,178.61 Z M50.56,171.51 L57.63,170.5 L57.63,205 L50.56,205 Z M145.6,162.38 L153.69,161.36 L153.69,205 L145.6,205 Z M289.18,154.26 L296.26,153.24 L296.26,205 L289.18,205 Z" />
+
+    <!-- Passing train -->
+    <path
+        android:fillColor="#F4C497"
+        android:pathData="M158.74,147.15 L166.83,140.05 L248.73,134.98 L266.93,141.06 L266.93,149.18 L158.74,155.27 Z" />
+
+    <!-- Train windows -->
+    <path
+        android:fillColor="#634344"
+        android:pathData="M166.83,145.12 L182,144.11 L182,148.17 L166.83,149.18 Z M188.07,144.11 L201.21,143.09 L201.21,147.15 L188.07,148.17 Z M207.28,142.08 L220.42,141.06 L220.42,145.12 L207.28,146.14 Z M226.49,141.06 L239.63,140.05 L239.63,144.11 L226.49,145.12 Z M245.7,140.05 L254.8,141.06 L257.83,144.11 L245.7,144.11 Z" />
+
+    <!-- Cinema shading -->
+    <path
+        android:fillColor="#10211419"
+        android:pathData="M0,0h364v205h-364z" />
+</vector>

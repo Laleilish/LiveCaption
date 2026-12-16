@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Adaptive Tokens (00 · Design System) -->
+    <color name="bg_canvas">#191817</color>
+    <color name="bg_surface">#21201F</color>
+    <color name="bg_surface_alt">#2C2927</color>
+    <color name="bg_primary_container">#39314F</color>
+    <color name="border_subtle">#47413B</color>
+    <color name="border_strong">#BCB1A4</color>
+    <color name="text_primary">#F9F3E8</color>
+    <color name="text_secondary">#BCB1A4</color>
+    <color name="accent_primary">#655CF0</color>
+    <color name="accent_on_primary">#FFFFFF</color>
+    <color name="accent_on_container">#E2D9FC</color>
+
+    <!-- Dark Mode Semantic Status Tokens -->
+    <color name="status_live_bg">#13372F</color>
+    <color name="status_live_text">#89EEBC</color>
+    <color name="status_live_dot">#89EEBC</color>
+    <color name="status_warn_bg">#3D3022</color>
+    <color name="status_warn_text">#FFD194</color>
+    <color name="status_error_bg">#42212E</color>
+    <color name="status_error_text">#FFA8BB</color>
+    <color name="status_error_btn">#C53554</color>
+</resources>

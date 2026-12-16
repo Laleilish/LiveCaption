@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Live Caption</string>
+    <string name="direction_id">Terjemahan langsung ke Indonesia</string>
+    <string name="direction_en">Terjemahan langsung ke English</string>
+    <string name="dashboard_panel_title">Panel subtitle</string>
+    <string name="target_language_label">Bahasa target</string>
+
+    <string name="status_standby">Standby</string>
+    <string name="status_live">Live</string>
+    <string name="status_connecting">Connecting</string>
+    <string name="status_reconnecting">Reconnecting</string>
+    <string name="status_action_needed">Action Needed</string>
+    <string name="status_api_needed">Perlu API Key</string>
+    <string name="status_error">Error</string>
+
+    <string name="cta_start">Mulai Live Caption</string>
+    <string name="cta_stop">Hentikan Caption</string>
+    <string name="cta_connecting">Menghubungkan…</string>
+    <string name="cta_disabled">Lengkapi Izin Dulu</string>
+    <string name="cta_setup_api">Atur API Key Dulu</string>
+
+    <string name="cta_helper_standby">Audio perangkat akan diterjemahkan saat sesi dimulai.</string>
+    <string name="cta_helper_live">Subtitle sedang tampil di atas aplikasi lain.</string>
+    <string name="cta_helper_connecting">Menyiapkan koneksi ke mesin AI.</string>
+    <string name="cta_helper_action_needed">Aktifkan izin audio dan overlay untuk melanjutkan.</string>
+    <string name="cta_helper_api_needed">Periksa API Key untuk memulai sesi baru.</string>
+
+    <string name="waiting_dialog">• Menunggu dialog</string>
+    <string name="theme_toggle_to_dark">Aktifkan mode gelap</string>
+    <string name="theme_toggle_to_light">Aktifkan mode terang</string>
+
+    <!-- Settings & Engine Summary -->
+    <string name="open_settings">Pengaturan AI dan terjemahan</string>
+    <string name="navigate_back">Kembali</string>
+    <string name="settings_title">Pengaturan AI &amp; Terjemahan</string>
+    <string name="settings_subtitle">Atur koneksi, bahasa, dan gaya subtitle.</string>
+    <string name="section_provider_api">Provider &amp; Koneksi API</string>
+    <string name="section_provider_subtitle">Pilih layanan yang memproses audio dan terjemahan.</string>
+    <string name="section_behavior">Perilaku &amp; Gaya Terjemahan</string>
+    <string name="label_api_key">API Key</string>
+    <string name="label_model">Translation Model</string>
+    <string name="label_stt_model">STT Model · opsional</string>
+    <string name="label_base_url">Base URL · opsional</string>
+    <string name="label_system_prompt">System Prompt</string>
+    <string name="action_reset_model">Reset Model Default</string>
+    <string name="action_reset_prompt">Reset Default</string>
+    <string name="action_save_settings">Simpan Pengaturan</string>
+    <string name="settings_save_helper">Berlaku untuk sesi caption berikutnya.</string>
+    <string name="settings_save_helper_live">Menyimpan akan menyambung ulang sesi live.</string>
+    <string name="engine_card_title">Mesin AI &amp; Perilaku</string>
+    <string name="engine_card_action">Atur</string>
+    <string name="engine_status_ready">Siap</string>
+    <string name="error_open_settings">Atur API</string>
+</resources>

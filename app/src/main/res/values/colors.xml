@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Light Mode Adaptive Tokens (00 · Design System) -->
+    <color name="bg_canvas">#F5F1E8</color>
+    <color name="bg_surface">#FFFCF6</color>
+    <color name="bg_surface_alt">#EDE7DB</color>
+    <color name="bg_primary_container">#E7E0FE</color>
+    <color name="border_subtle">#D7CFC0</color>
+    <color name="border_strong">#5D554B</color>
+    <color name="text_primary">#221E1B</color>
+    <color name="text_secondary">#5D554B</color>
+    <color name="accent_primary">#4F46E5</color>
+    <color name="accent_on_primary">#FFFFFF</color>
+    <color name="accent_on_container">#3730A3</color>
+
+    <!-- Light Mode Semantic Status Tokens -->
+    <color name="status_live_bg">#DEF6EB</color>
+    <color name="status_live_text">#126246</color>
+    <color name="status_live_dot">#126246</color>
+    <color name="status_warn_bg">#FFF1DA</color>
+    <color name="status_warn_text">#7A4A0B</color>
+    <color name="status_error_bg">#FCE8ED</color>
+    <color name="status_error_text">#9E2340</color>
+    <color name="status_error_btn">#B92F4D</color>
+
+    <!-- Universal Cinema Overlay Tokens -->
+    <color name="cinema_stage_bg">#181513</color>
+    <color name="overlay_scrim_base">#181411</color>
+    <color name="overlay_caption_scrim">#C7181411</color>
+    <color name="overlay_controls_bg">#EB181411</color>
+    <color name="overlay_controls_stroke">#181513</color>
+    <color name="overlay_btn_bg">#181513</color>
+    <color name="overlay_jp_active_bg">#39314F</color>
+    <color name="overlay_jp_active_text">#E2D9FC</color>
+    <color name="overlay_lang_active_bg">#655CF0</color>
+    <color name="overlay_lang_active_text">#FFFFFF</color>
+    <color name="overlay_close_bg">#C53554</color>
+    <color name="overlay_close_text">#FFFFFF</color>
+    <color name="overlay_error_bg">#42212E</color>
+    <color name="overlay_error_stroke">#C53554</color>
+    <color name="overlay_error_text">#FFA8BB</color>
+    <color name="overlay_jp_text">#C7D8FA</color>
+    <color name="overlay_text">#FFFFFF</color>
+    <color name="overlay_idle_text">#EEE3D3</color>
+    <color name="overlay_live_dot">#89EEBC</color>
+    <color name="overlay_live_text">#FFFFFF</color>
+</resources>
