@@ -21,7 +21,6 @@ enum class TranslateProvider(
         defaultSttModel = "",
         usesCustomBaseUrl = false,
         usesSttModel = false,
-        apiKeyHint = "AIzaSy...",
         helperNote = "Streaming WebSocket real-time via Google AI Studio"
     ),
     OPENAI_REALTIME(
