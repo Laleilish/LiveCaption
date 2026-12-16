@@ -14,6 +14,7 @@ object PreferencesManager {
     private const val KEY_TEXT_SIZE_SP = "subtitle_text_size_sp"
     private const val KEY_SHOW_SOURCE_TEXT = "show_japanese_line"
     private const val KEY_BG_OPACITY_PERCENT = "subtitle_bg_opacity_percent"
+    private const val KEY_CAPTION_COLOR = "subtitle_caption_color"
     private const val KEY_THEME_MODE = "theme_mode"
 
     private const val KEY_PROVIDER = "ai_provider"
@@ -29,7 +30,7 @@ object PreferencesManager {
     const val TEXT_SIZE_STEP_SP = 2f
     const val DEFAULT_TEXT_SIZE_SP = 16f
 
-    const val MIN_OPACITY = 20
+    const val MIN_OPACITY = 0
     const val MAX_OPACITY = 100
     const val OPACITY_LOW = 60
     const val OPACITY_MEDIUM = 78
@@ -94,6 +95,15 @@ object PreferencesManager {
     fun overlayScrimColor(percent: Int): Int {
         val alpha = opacityPercentToAlpha(percent)
         return Color.argb(alpha, 0x18, 0x14, 0x11)
+    }
+
+    fun getCaptionColor(context: Context): CaptionColor {
+        val id = prefs(context).getString(KEY_CAPTION_COLOR, CaptionColor.WHITE.id)
+        return CaptionColor.fromId(id)
+    }
+
+    fun setCaptionColor(context: Context, color: CaptionColor) {
+        prefs(context).edit().putString(KEY_CAPTION_COLOR, color.id).apply()
     }
 
     fun getThemeMode(context: Context): String {

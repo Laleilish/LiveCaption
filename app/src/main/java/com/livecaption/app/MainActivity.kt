@@ -160,6 +160,34 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        val swatchButtons = listOf(
+            CaptionColor.WHITE to binding.btnColorWhite,
+            CaptionColor.YELLOW to binding.btnColorYellow,
+            CaptionColor.CYAN to binding.btnColorCyan,
+            CaptionColor.MINT to binding.btnColorMint,
+            CaptionColor.PINK to binding.btnColorPink,
+            CaptionColor.AMBER to binding.btnColorAmber
+        )
+        val swatchDots = listOf(
+            CaptionColor.WHITE to binding.dotColorWhite,
+            CaptionColor.YELLOW to binding.dotColorYellow,
+            CaptionColor.CYAN to binding.dotColorCyan,
+            CaptionColor.MINT to binding.dotColorMint,
+            CaptionColor.PINK to binding.dotColorPink,
+            CaptionColor.AMBER to binding.dotColorAmber
+        )
+        swatchDots.forEach { (captionColor, dotView) ->
+            val bg = dotView.background?.mutate()
+            if (bg is GradientDrawable) {
+                bg.setColor(captionColor.colorInt)
+            }
+        }
+        swatchButtons.forEach { (captionColor, btn) ->
+            btn.setOnClickListener {
+                selectCaptionColor(captionColor)
+            }
+        }
+
         binding.btnAllowAudio.setOnClickListener {
             launchAfterPermissions = false
             requestMissingAudioNotifications()
@@ -218,6 +246,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun selectOpacity(percent: Int) {
         PreferencesManager.setBackgroundOpacityPercent(this, percent)
+        CaptionService.notifyAppearanceChanged()
+        updatePreviewAppearance()
+    }
+
+    private fun selectCaptionColor(color: CaptionColor) {
+        PreferencesManager.setCaptionColor(this, color)
         CaptionService.notifyAppearanceChanged()
         updatePreviewAppearance()
     }
@@ -558,21 +592,42 @@ class MainActivity : AppCompatActivity() {
         val textSizeSp = PreferencesManager.getTextSizeSp(this)
         val showSource = PreferencesManager.isShowSourceText(this)
         val opacityPercent = PreferencesManager.getBackgroundOpacityPercent(this)
+        val captionColor = PreferencesManager.getCaptionColor(this)
         val lang = PreferencesManager.getTargetLanguage(this)
         val isLive = CaptionService.isRunning && CaptionService.currentState == CaptionService.ServiceState.LIVE
 
         val sizeInt = textSizeSp.toInt()
         binding.tvTextSizeValue.text = "$sizeInt sp"
         binding.tvOpacityValue.text = "$opacityPercent%"
+        binding.tvCaptionColorValue.text = captionColor.displayName
         if (binding.sliderOpacity.value.toInt() != opacityPercent) {
             binding.sliderOpacity.value = opacityPercent.toFloat()
+        }
+
+        val rings = listOf(
+            CaptionColor.WHITE to binding.ringColorWhite,
+            CaptionColor.YELLOW to binding.ringColorYellow,
+            CaptionColor.CYAN to binding.ringColorCyan,
+            CaptionColor.MINT to binding.ringColorMint,
+            CaptionColor.PINK to binding.ringColorPink,
+            CaptionColor.AMBER to binding.ringColorAmber
+        )
+        rings.forEach { (color, ringView) ->
+            ringView.setBackgroundResource(
+                if (color == captionColor) {
+                    R.drawable.bg_color_swatch_ring_selected
+                } else {
+                    R.drawable.bg_color_swatch_ring_default
+                }
+            )
         }
 
         if (binding.switchShowJapanese.isChecked != showSource) {
             binding.switchShowJapanese.isChecked = showSource
         }
 
-        // Update preview subtitle text & sizes
+        // Update preview subtitle text, sizes & color
+        binding.tvPreviewTranslated.setTextColor(captionColor.colorInt)
         binding.tvPreviewTranslated.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSizeSp)
         binding.tvPreviewJapanese.setTextSize(
             TypedValue.COMPLEX_UNIT_SP,

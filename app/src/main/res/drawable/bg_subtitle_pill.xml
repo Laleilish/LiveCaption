@@ -3,7 +3,4 @@
     android:shape="rectangle">
     <corners android:radius="8dp" />
     <solid android:color="@color/overlay_caption_scrim" />
-    <stroke
-        android:width="1dp"
-        android:color="@color/cinema_stage_bg" />
 </shape>

@@ -384,8 +384,10 @@ class OverlayManager(
         textSizeSp = PreferencesManager.getTextSizeSp(context)
         showJapanese = PreferencesManager.isShowSourceText(context)
         val opacityPercent = PreferencesManager.getBackgroundOpacityPercent(context)
+        val captionColor = PreferencesManager.getCaptionColor(context)
 
         applyTextSize(textSizeSp)
+        tvTranslated?.setTextColor(captionColor.colorInt)
         applyJapaneseToggleState()
         applyScrimOpacity(opacityPercent)
     }
@@ -403,7 +405,11 @@ class OverlayManager(
             btnToggleJapanese?.setTextColor(
                 ContextCompat.getColor(context, R.color.overlay_jp_active_text)
             )
-            if (!isIdlePlaceholder && lastJapaneseText.isNotBlank()) {
+            if (lastJapaneseText.isNotBlank()) {
+                isIdlePlaceholder = false
+                idleListeningRow?.visibility = View.GONE
+                subtitleContainer?.alpha = 1.0f
+                tvJapanese?.text = lastJapaneseText
                 tvJapanese?.visibility = View.VISIBLE
             }
         } else {
@@ -412,6 +418,13 @@ class OverlayManager(
                 ContextCompat.getColor(context, R.color.overlay_idle_text)
             )
             tvJapanese?.visibility = View.GONE
+            if (tvTranslated?.text.isNullOrBlank()) {
+                idleListeningRow?.visibility = View.VISIBLE
+                isIdlePlaceholder = true
+                if (!controlsVisible) {
+                    subtitleContainer?.alpha = IDLE_SUBTITLE_ALPHA
+                }
+            }
         }
     }
 
@@ -489,12 +502,8 @@ class OverlayManager(
                 val tvTr = tvTranslated
                 val sv = svSubtitle
 
-                if (japanese.isNotBlank() || translated.isNotBlank()) {
-                    isIdlePlaceholder = false
-                    idleListeningRow?.visibility = View.GONE
-                    subtitleContainer?.alpha = 1.0f
-                    overlayErrorContainer?.visibility = View.GONE
-                }
+                val hasVisibleContent =
+                    (showJapanese && japanese.isNotBlank()) || translated.isNotBlank()
 
                 if (japanese.isNotBlank()) {
                     lastJapaneseText = japanese
@@ -505,6 +514,13 @@ class OverlayManager(
                 if (translated.isNotBlank()) {
                     tvTr?.text = translated
                     tvTr?.visibility = View.VISIBLE
+                }
+
+                if (hasVisibleContent) {
+                    isIdlePlaceholder = false
+                    idleListeningRow?.visibility = View.GONE
+                    subtitleContainer?.alpha = 1.0f
+                    overlayErrorContainer?.visibility = View.GONE
                 }
 
                 visibility = View.VISIBLE

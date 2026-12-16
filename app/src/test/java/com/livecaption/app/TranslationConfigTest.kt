@@ -81,4 +81,22 @@ class TranslationConfigTest {
         assertTrue(groq.contains("Output ONLY"))
         assertTrue(groq.contains(userRule))
     }
+
+    @Test
+    fun captionColor_fromIdRoundTripsAndFallsBack() {
+        CaptionColor.entries.forEach { color ->
+            assertEquals(color, CaptionColor.fromId(color.id))
+        }
+        assertEquals(CaptionColor.WHITE, CaptionColor.fromId(null))
+        assertEquals(CaptionColor.WHITE, CaptionColor.fromId("unknown"))
+    }
+
+    @Test
+    fun opacityPercentToAlpha_supportsZeroToHundredAndClamps() {
+        assertEquals(0, PreferencesManager.opacityPercentToAlpha(0))
+        assertEquals(199, PreferencesManager.opacityPercentToAlpha(78))
+        assertEquals(255, PreferencesManager.opacityPercentToAlpha(100))
+        assertEquals(0, PreferencesManager.opacityPercentToAlpha(-10))
+        assertEquals(255, PreferencesManager.opacityPercentToAlpha(150))
+    }
 }
