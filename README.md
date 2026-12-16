@@ -1,5 +1,10 @@
 # Live Caption
 
+![Android](https://img.shields.io/badge/Android-10%2B%20(API%2029%2B)-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-9.3.1-02303A?style=for-the-badge&logo=gradle&logoColor=white)
+![Material Design](https://img.shields.io/badge/Material%20Design-757575?style=for-the-badge&logo=materialdesign&logoColor=white)
+
 Live Caption is an Android app that captures internal device playback audio from media and games, translates speech in real time, and displays subtitles in a floating overlay on top of other apps. It follows a bring-your-own-API-key (BYOK) model with support for real-time WebSocket streaming and REST speech-to-text plus LLM translation pipelines.
 
 ## Features
@@ -23,6 +28,19 @@ Live Caption is an Android app that captures internal device playback audio from
 Notes on audio handling per transport:
 - **OpenAI Realtime** resamples captured 16 kHz mono PCM16 audio to 24 kHz PCM16 before streaming over WebSocket.
 - **Groq** and **OpenAI-Compatible** buffer voiced audio into WAV chunks (up to 4 seconds per utterance) and run transcription followed by chat completion translation.
+
+## Tech Stack
+
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Android Studio](https://img.shields.io/badge/Android%20Studio-3DDC84?style=for-the-badge&logo=androidstudio&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-9.3.1-02303A?style=for-the-badge&logo=gradle&logoColor=white)
+![Material Design](https://img.shields.io/badge/Material%20Design-757575?style=for-the-badge&logo=materialdesign&logoColor=white)
+![Kotlin Coroutines](https://img.shields.io/badge/Kotlin%20Coroutines-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![OkHttp 4.12](https://img.shields.io/badge/OkHttp-4.12.0-2E6FF2?style=for-the-badge)
+![Gemini Live](https://img.shields.io/badge/Gemini%20Live-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![OpenAI Realtime](https://img.shields.io/badge/OpenAI%20Realtime-412991?style=for-the-badge)
+![Groq](https://img.shields.io/badge/Groq-F55036?style=for-the-badge)
 
 ## Requirements
 
