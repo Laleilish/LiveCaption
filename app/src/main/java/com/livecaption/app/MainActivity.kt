@@ -16,15 +16,24 @@ import android.provider.Settings
 import android.util.TypedValue
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.livecaption.app.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
+    companion object {
+        private const val KEY_PROMPTED_PERMISSIONS = "has_prompted_initial_permissions"
+    }
+
     private lateinit var binding: ActivityMainBinding
     private lateinit var mediaProjectionManager: MediaProjectionManager
     private var launchAfterPermissions = false
+    private var hasPromptedInitialPermissions = false
+    private var initialPermissionPromptPending = false
+    private var overlayPermissionDialog: AlertDialog? = null
 
     private val overlayPermLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -53,15 +62,25 @@ class MainActivity : AppCompatActivity() {
     ) {
         updateUI()
         if (launchAfterPermissions && hasAudioPermission()) {
+            initialPermissionPromptPending = false
             checkOverlayAndProceed()
         } else {
             launchAfterPermissions = false
+            if (initialPermissionPromptPending) {
+                initialPermissionPromptPending = false
+                if (!Settings.canDrawOverlays(this)) {
+                    showOverlayPermissionDialog()
+                }
+            }
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         PreferencesManager.applySavedTheme(this)
+        hasPromptedInitialPermissions =
+            savedInstanceState?.getBoolean(KEY_PROMPTED_PERMISSIONS, false) ?: false
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -70,6 +89,20 @@ class MainActivity : AppCompatActivity() {
 
         setupControls()
         updateUI()
+        if (!hasPromptedInitialPermissions) {
+            maybePromptInitialPermissions()
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_PROMPTED_PERMISSIONS, hasPromptedInitialPermissions)
+    }
+
+    override fun onDestroy() {
+        overlayPermissionDialog?.dismiss()
+        overlayPermissionDialog = null
+        super.onDestroy()
     }
 
     override fun onStart() {
@@ -202,6 +235,32 @@ class MainActivity : AppCompatActivity() {
         return perms.filter {
             checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
         }
+    }
+
+    private fun maybePromptInitialPermissions() {
+        hasPromptedInitialPermissions = true
+        val missing = missingRuntimePermissions()
+        if (missing.isNotEmpty()) {
+            initialPermissionPromptPending = true
+            permissionsLauncher.launch(missing.toTypedArray())
+        } else if (!Settings.canDrawOverlays(this)) {
+            showOverlayPermissionDialog()
+        }
+    }
+
+    private fun showOverlayPermissionDialog() {
+        if (isFinishing || isDestroyed || overlayPermissionDialog?.isShowing == true) {
+            return
+        }
+        overlayPermissionDialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.overlay_perm_dialog_title)
+            .setMessage(R.string.overlay_perm_dialog_message)
+            .setPositiveButton(R.string.action_allow) { _, _ ->
+                launchAfterPermissions = false
+                openOverlaySettings()
+            }
+            .setNegativeButton(R.string.action_later, null)
+            .show()
     }
 
     private fun requestMissingAudioNotifications() {
@@ -479,10 +538,10 @@ class MainActivity : AppCompatActivity() {
         allReady: Boolean
     ) {
         if (allReady) {
-            binding.cardPermissionReadiness.visibility = View.VISIBLE
-            binding.cardPermissionChecklist.visibility = View.GONE
+            binding.sectionPermissions.visibility = View.GONE
             binding.emptyPreviewOverlay.visibility = View.GONE
         } else {
+            binding.sectionPermissions.visibility = View.VISIBLE
             binding.cardPermissionReadiness.visibility = View.GONE
             binding.cardPermissionChecklist.visibility = View.VISIBLE
             binding.emptyPreviewOverlay.visibility = View.VISIBLE

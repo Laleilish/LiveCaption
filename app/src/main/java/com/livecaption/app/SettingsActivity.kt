@@ -1,5 +1,6 @@
 package com.livecaption.app
 
+import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.Editable
@@ -11,14 +12,23 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.livecaption.app.databinding.ActivitySettingsBinding
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
+    private val activityScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    private var connectionTestJob: Job? = null
 
     private var selectedProvider = TranslateProvider.GEMINI_LIVE
     private var selectedPromptLang = ApiConfig.DEFAULT_TARGET_LANGUAGE
     private var suppressPromptWatcher = false
+    private var suppressProviderWatcher = false
 
     private val draftApiKeys = mutableMapOf<TranslateProvider, String>()
     private val draftModels = mutableMapOf<TranslateProvider, String>()
@@ -45,6 +55,12 @@ class SettingsActivity : AppCompatActivity() {
                 R.string.settings_save_helper
             }
         )
+    }
+
+    override fun onDestroy() {
+        connectionTestJob?.cancel()
+        activityScope.cancel()
+        super.onDestroy()
     }
 
     private fun loadInitialDrafts() {
@@ -78,11 +94,29 @@ class SettingsActivity : AppCompatActivity() {
         binding.cardProviderGroq.setOnClickListener { switchProvider(TranslateProvider.GROQ) }
         binding.cardProviderCompat.setOnClickListener { switchProvider(TranslateProvider.OPENAI_COMPATIBLE) }
 
+        binding.btnTestConnection.setOnClickListener {
+            runConnectionTest()
+        }
+
+        val clearTestOnEdit = object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(s: Editable?) {
+                if (!suppressProviderWatcher) {
+                    clearConnectionTestResult()
+                }
+            }
+        }
+        binding.etApiKey.addTextChangedListener(clearTestOnEdit)
+        binding.etModel.addTextChangedListener(clearTestOnEdit)
+        binding.etBaseUrl.addTextChangedListener(clearTestOnEdit)
+
         binding.btnResetProviderDefaults.setOnClickListener {
             draftModels[selectedProvider] = selectedProvider.defaultModel
             draftSttModels[selectedProvider] = selectedProvider.defaultSttModel
             draftBaseUrls[selectedProvider] = selectedProvider.defaultBaseUrl
             binding.tilBaseUrl.error = null
+            clearConnectionTestResult()
             bindProviderInputs()
             Toast.makeText(this, "Model default ${selectedProvider.displayName} dipulihkan", Toast.LENGTH_SHORT).show()
         }
@@ -138,9 +172,88 @@ class SettingsActivity : AppCompatActivity() {
     private fun switchProvider(nextProvider: TranslateProvider) {
         if (selectedProvider == nextProvider) return
         flushCurrentProviderInputs()
+        clearConnectionTestResult()
         selectedProvider = nextProvider
         binding.tilBaseUrl.error = null
         bindProviderSection()
+    }
+
+    private fun clearConnectionTestResult() {
+        connectionTestJob?.cancel()
+        connectionTestJob = null
+        binding.btnTestConnection.isEnabled = true
+        binding.btnTestConnection.text = getString(R.string.action_test_connection)
+        binding.cardTestResult.visibility = View.GONE
+    }
+
+    private fun runConnectionTest() {
+        flushCurrentProviderInputs()
+
+        val provider = selectedProvider
+        val apiKey = draftApiKeys[provider].orEmpty()
+        val model = draftModels[provider].orEmpty()
+        val baseUrl = draftBaseUrls[provider].orEmpty()
+
+        if (provider == TranslateProvider.OPENAI_COMPATIBLE &&
+            baseUrl.isNotBlank() &&
+            !ApiConnectionTester.isValidHttpUrl(baseUrl)
+        ) {
+            binding.tilBaseUrl.error = "Gunakan URL dengan awalan http:// atau https://"
+        } else {
+            binding.tilBaseUrl.error = null
+        }
+
+        connectionTestJob?.cancel()
+        binding.btnTestConnection.isEnabled = false
+        binding.btnTestConnection.text = getString(R.string.action_testing_connection)
+
+        val loadingColor = ContextCompat.getColor(this, R.color.accent_on_container)
+        binding.cardTestResult.setBackgroundResource(R.drawable.bg_banner_connecting)
+        binding.pbTestConnection.visibility = View.VISIBLE
+        binding.ivTestResultIcon.visibility = View.GONE
+        binding.tvTestResultTitle.setTextColor(loadingColor)
+        binding.tvTestResultDetail.setTextColor(loadingColor)
+        binding.tvTestResultTitle.text = getString(R.string.test_conn_loading)
+        binding.tvTestResultDetail.text = "Menghubungkan ke ${provider.displayName}"
+        binding.cardTestResult.visibility = View.VISIBLE
+
+        connectionTestJob = activityScope.launch {
+            val result = ApiConnectionTester.testConnection(
+                provider = provider,
+                apiKey = apiKey,
+                model = model,
+                baseUrl = baseUrl
+            )
+            if (isFinishing || isDestroyed) return@launch
+            showConnectionTestResult(result)
+        }
+    }
+
+    private fun showConnectionTestResult(result: ConnectionTestResult) {
+        binding.btnTestConnection.isEnabled = true
+        binding.btnTestConnection.text = getString(R.string.action_test_connection)
+        binding.pbTestConnection.visibility = View.GONE
+        binding.ivTestResultIcon.visibility = View.VISIBLE
+
+        if (result.success) {
+            val okColor = ContextCompat.getColor(this, R.color.status_live_text)
+            binding.cardTestResult.setBackgroundResource(R.drawable.bg_banner_live)
+            binding.ivTestResultIcon.setImageResource(R.drawable.ic_check)
+            binding.ivTestResultIcon.imageTintList = ColorStateList.valueOf(okColor)
+            binding.tvTestResultTitle.setTextColor(okColor)
+            binding.tvTestResultDetail.setTextColor(okColor)
+        } else {
+            val errColor = ContextCompat.getColor(this, R.color.status_error_text)
+            binding.cardTestResult.setBackgroundResource(R.drawable.bg_banner_error)
+            binding.ivTestResultIcon.setImageResource(R.drawable.ic_warning)
+            binding.ivTestResultIcon.imageTintList = ColorStateList.valueOf(errColor)
+            binding.tvTestResultTitle.setTextColor(errColor)
+            binding.tvTestResultDetail.setTextColor(errColor)
+        }
+
+        binding.tvTestResultTitle.text = result.title
+        binding.tvTestResultDetail.text = result.detail
+        binding.cardTestResult.visibility = View.VISIBLE
     }
 
     private fun bindProviderSection() {
@@ -200,10 +313,12 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun bindProviderInputs() {
+        suppressProviderWatcher = true
         binding.etApiKey.setText(draftApiKeys[selectedProvider].orEmpty())
         binding.etModel.setText(draftModels[selectedProvider].orEmpty())
         binding.etSttModel.setText(draftSttModels[selectedProvider].orEmpty())
         binding.etBaseUrl.setText(draftBaseUrls[selectedProvider].orEmpty())
+        suppressProviderWatcher = false
     }
 
     private fun switchPromptLanguage(nextLang: String) {

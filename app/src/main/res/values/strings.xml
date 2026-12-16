@@ -46,6 +46,13 @@
     <string name="action_reset_model">Reset Model Default</string>
     <string name="action_reset_prompt">Reset Default</string>
     <string name="action_save_settings">Simpan Pengaturan</string>
+    <string name="action_test_connection">Uji Koneksi</string>
+    <string name="action_testing_connection">Menguji…</string>
+    <string name="test_conn_loading">Menguji koneksi…</string>
+    <string name="overlay_perm_dialog_title">Izinkan Tampil di Atas Aplikasi</string>
+    <string name="overlay_perm_dialog_message">Live Caption memerlukan izin tampil di atas aplikasi lain agar subtitle dapat muncul di atas video atau game.</string>
+    <string name="action_allow">Izinkan</string>
+    <string name="action_later">Nanti</string>
     <string name="settings_save_helper">Berlaku untuk sesi caption berikutnya.</string>
     <string name="settings_save_helper_live">Menyimpan akan menyambung ulang sesi live.</string>
     <string name="engine_card_title">Mesin AI &amp; Perilaku</string>
